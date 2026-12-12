@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width=device-width, initial-scale=1.0">
+  <title>Smart Crop Advisor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">SC</span>
+      <div>
+        <h1>Smart Crop Advisor</h1>
+        <p>AI-powered agronomy & market intelligence</p>
+      </div>
+    </div>
+    <div id="apiStatus" class="status-pill"><span></span> Checking API...</div>
+  </header>
+
+  <main class="dashboard">
+    <section class="input-panel glass-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Farm profile</span>
+          <h2>Tell us about your field</h2>
+        </div>
+        <span class="step">01</span>
+      </div>
+
+      <label class="field-label" for="preset">Load sample soil preset</label>
+      <select id="preset" class="control">
+        <option value="">Choose a demo soil profile</option>
+        <option value="alluvial">Alluvial Loam - West Bengal</option>
+        <option value="black">Black Cotton Soil - Maharashtra</option>
+        <option value="sandy">Sandy Loam - Punjab</option>
+      </select>
+
+      <div class="nutrient-grid">
+        <div class="metric-card">
+          <div class="metric-title"><span>N</span><label for="N">Nitrogen</label></div>
+          <input id="N" type="number" min="0" max="300" value="90">
+          <input id="NRange" type="range" min="0" max="300" value="90">
+          <small>kg/ha</small>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title"><span>P</span><label for="P">Phosphorus</label></div>
+          <input id="P" type="number" min="0" max="300" value="45">
+          <input id="PRange" type="range" min="0" max="300" value="45">
+          <small>kg/ha</small>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title"><span>K</span><label for="K">Potassium</label></div>
+          <input id="K" type="number" min="0" max="300" value="40">
+          <input id="KRange" type="range" min="0" max="300" value="40">
+          <small>kg/ha</small>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label class="field-label" for="ph">Soil pH</label>
+          <input id="ph" class="control" type="number" min="3.5" max="10" step="0.1" value="6.3">
+        </div>
+        <div>
+          <label class="field-label" for="land">Land area</label>
+          <div class="input-suffix">
+            <input id="land" class="control" type="number" min="0.1" max="10000" step="0.1" value="2">
+            <span>acres</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-label" for="region">Region / state</label>
+      <select id="region" class="control">
+        <option>West Bengal</option>
+        <option>Maharashtra</option>
+        <option>Punjab</option>
+        <option>Uttar Pradesh</option>
+        <option>Madhya Pradesh</option>
+        <option>Karnataka</option>
+        <option>Tamil Nadu</option>
+        <option>Andhra Pradesh</option>
+        <option>Telangana</option>
+        <option>Rajasthan</option>
+        <option>Gujarat</option>
+        <option>Bihar</option>
+        <option>Kerala</option>
+      </select>
+
+      <div class="weather-box">
+        <div>
+          <span class="eyebrow">Climate</span>
+          <p id="weatherSource">Enter a district to auto-fill weather</p>
+        </div>
+        <div class="weather-fields">
+          <label>Temperature <input id="temperature" type="number" step="0.1" value="26"></label>
+          <label>Humidity <input id="humidity" type="number" step="0.1" value="82"></label>
+          <label>Rainfall <input id="rainfall" type="number" step="0.1" value="220"></label>
+        </div>
+        <div class="location-row">
+          <input id="city" type="text" placeholder="District or city">
+          <button id="weatherBtn" class="secondary-btn" type="button">Auto-Fill Weather</button>
+        </div>
+      </div>
+
+      <div class="disease-box">
+        <div>
+          <span class="eyebrow">Plant health scan</span>
+          <h3>Detect leaf disease from a photo</h3>
+          <p>Use a clear close-up of one affected leaf in daylight.</p>
+        </div>
+        <label id="uploadZone" class="upload-zone" for="diseasePhoto">
+          <input id="diseasePhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+          <div id="uploadPrompt">
+            <span class="upload-icon">📷</span>
+            <strong>Upload or drop a plant photo</strong>
+            <small>JPEG, PNG or WebP · maximum 8 MB</small>
+          </div>
+          <img id="diseasePreview" alt="Selected plant leaf preview" hidden>
+        </label>
+        <p id="diseaseFileName" class="file-name"></p>
+        <label class="field-label" for="diseaseCrop">Crop (optional)</label>
+        <select id="diseaseCrop" class="control">
+          <option value="">General / unknown</option>
+          <option>Rice</option>
+          <option>Wheat</option>
+          <option>Maize</option>
+          <option>Cotton</option>
+          <option>Jute</option>
+          <option>Chickpea</option>
+          <option>Lentil</option>
+          <option>Mango</option>
+          <option>Banana</option>
+          <option>Coffee</option>
+          <option>Potato</option>
+          <option>Onion</option>
+          <option>Mustard</option>
+          <option>Sugarcane</option>
+          <option>Tomato</option>
+        </select>
+        <button id="diseaseBtn" class="secondary-btn disease-btn" type="button" disabled>
+          Analyze Plant Photo
+        </button>
+        <p id="diseaseError" class="error-message" role="alert"></p>
+      </div>
+
+      <button id="recommendBtn" class="primary-btn" type="button">
+        <span>Analyze My Farm</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <p id="formError" class="error-message" role="alert"></p>
+    </section>
+
+    <section class="results-panel">
+      <div id="emptyState" class="empty-state glass-panel">
+        <div class="leaf-icon">🌱</div>
+        <h2>Your crop recommendation will appear here</h2>
+        <p>Complete your farm profile and let the hybrid AI engine compare agronomy with mandi market viability.</p>
+      </div>
+
+      <div id="results" class="hidden">
+        <div id="diseaseResult" class="disease-result glass-panel hidden">
+          <div class="disease-result-head">
+            <div>
+              <span class="eyebrow">Plant vision analysis</span>
+              <h2 id="diseaseDiagnosis">Diagnosis</h2>
+              <p id="diseaseStatus"></p>
+            </div>
+            <div id="diseaseConfidence" class="confidence-badge"></div>
+          </div>
+          <div class="disease-layout">
+            <img id="diseaseResultImage" alt="Analyzed plant leaf">
+            <div>
+              <span id="diseaseSeverity" class="severity-pill"></span>
+              <p id="diseaseDescription" class="disease-description"></p>
+              <h3>Treatment guidance</h3>
+              <ul id="diseaseTreatment"></ul>
+              <h3>Prevention</h3>
+              <ul id="diseasePrevention"></ul>
+              <p id="diseaseDisclaimer" class="disclaimer"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="cropResults" class="hidden">
+          <div class="results-heading">
+            <div>
+              <span class="eyebrow">AI recommendation</span>
+              <h2>Best crop for your farm</h2>
+            </div>
+            <button id="downloadBtn" class="secondary-btn" type="button">Download Advisory Report</button>
+          </div>
+
+          <article id="heroCard" class="hero-card"></article>
+
+          <div id="alternativeCards" class="alternative-grid"></div>
+
+          <div class="chart-card glass-panel">
+            <div>
+              <span class="eyebrow">Nutrient gap analysis</span>
+              <h3>Current soil vs ideal crop requirement</h3>
+            </div>
+            <canvas id="nutrientChart" aria-label="NPK comparison chart"></canvas>
+          </div>
+
+          <div id="adviceCard" class="advice-card glass-panel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
