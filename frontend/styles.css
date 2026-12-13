@@ -175,6 +175,20 @@ body {
   object-fit: cover;
 }
 .file-name { min-height: 18px; margin: 8px 0 0 !important; }
+.photo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.photo-actions label {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+.camera-action { background: #cce6d5; }
 .disease-btn { width: 100%; margin-top: 12px; }
 .disease-btn:disabled { opacity: .55; cursor: not-allowed; }
 
@@ -372,6 +386,7 @@ body {
   .disease-result-head h2 { font-size: 24px; }
   #recommendBtn { display: none; }
   .secondary-btn, .disease-btn { min-height: 48px; }
+  .photo-actions { grid-template-columns: 1fr 1fr; }
   .upload-zone { min-height: 138px; }
   .empty-state { min-height: 420px; padding: 28px 20px; }
 

@@ -90,6 +90,9 @@ function setDiseasePreview(file) {
 $("diseasePhoto").addEventListener("change", (event) => {
   if (event.target.files[0]) setDiseasePreview(event.target.files[0]);
 });
+$("diseaseCamera").addEventListener("change", (event) => {
+  if (event.target.files[0]) setDiseasePreview(event.target.files[0]);
+});
 
 const uploadZone = $("uploadZone");
 ["dragenter", "dragover"].forEach((eventName) => {

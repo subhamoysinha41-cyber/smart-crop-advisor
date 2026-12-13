@@ -123,14 +123,19 @@
           <p>Use a clear close-up of one affected leaf in daylight.</p>
         </div>
         <label id="uploadZone" class="upload-zone" for="diseasePhoto">
-          <input id="diseasePhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+          <input id="diseasePhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <input id="diseaseCamera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
           <div id="uploadPrompt">
             <span class="upload-icon">📷</span>
-            <strong>Upload or drop a plant photo</strong>
+            <strong>Choose a plant photo from your device</strong>
             <small>JPEG, PNG or WebP · maximum 8 MB</small>
           </div>
           <img id="diseasePreview" alt="Selected plant leaf preview" hidden>
         </label>
+        <div class="photo-actions">
+          <label class="secondary-btn" for="diseasePhoto">Choose from Device</label>
+          <label class="secondary-btn camera-action" for="diseaseCamera">Take Photo</label>
+        </div>
         <p id="diseaseFileName" class="file-name"></p>
         <label class="field-label" for="diseaseCrop">Crop (optional)</label>
         <select id="diseaseCrop" class="control">
