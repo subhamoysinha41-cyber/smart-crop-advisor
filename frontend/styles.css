@@ -45,6 +45,33 @@ body {
   justify-content: space-between;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255,255,255,.65);
+  color: var(--muted);
+  font-size: 12px;
+}
+.language-control select {
+  max-width: 145px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .brand { display: flex; gap: 13px; align-items: center; }
 .brand-mark {
   display: grid;
@@ -350,6 +377,13 @@ body {
     backdrop-filter: blur(16px);
   }
   .status-pill { display: none; }
+  .top-actions { margin-left: auto; }
+  .language-control {
+    padding: 7px 8px;
+    border-radius: 14px;
+  }
+  .language-control > span { display: none; }
+  .language-control select { max-width: 108px; font-size: 12px; }
   .brand p { display: none; }
   .brand-mark { width: 40px; height: 40px; }
   .dashboard { padding-top: 8px; padding-bottom: 24px; gap: 14px; }

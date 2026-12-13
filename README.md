@@ -27,6 +27,7 @@ smart-crop-advisor/
 │   ├── index.html
 │   ├── app.js
 │   ├── config.js
+│   ├── translations.js
 │   └── styles.css
 ├── render.yaml
 └── README.md
@@ -91,6 +92,16 @@ Open `http://127.0.0.1:5500`.
 The dashboard has touch-sized controls, compact NPK cards, a sticky mobile
 header, safe-area support for modern phones, and a fixed bottom "Analyze My
 Farm" action. The plant photo control uses the phone camera when available.
+
+## Regional languages
+
+The language selector includes English and all 22 scheduled Indian languages:
+Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani,
+Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit,
+Santali, Sindhi, Tamil, Telugu, and Urdu.
+
+The selected language is saved in the browser and applied to the core dashboard,
+farm, weather, disease scan, navigation, and result labels.
 
 ## Render deployment
 

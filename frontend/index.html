@@ -24,25 +24,31 @@
       <span class="brand-mark">SC</span>
       <div>
         <h1>Smart Crop Advisor</h1>
-        <p>AI-powered agronomy & market intelligence</p>
+        <p data-i18n="tagline">AI-powered agronomy & market intelligence</p>
       </div>
     </div>
-    <div id="apiStatus" class="status-pill"><span></span> Checking API...</div>
+    <div class="top-actions">
+      <label class="language-control">
+        <span data-i18n="language">Language</span>
+        <select id="languageSelect" aria-label="Language"></select>
+      </label>
+      <div id="apiStatus" class="status-pill"><span></span> Checking API...</div>
+    </div>
   </header>
 
   <main class="dashboard">
     <section id="farmSection" class="input-panel glass-panel">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">Farm profile</span>
-          <h2>Tell us about your field</h2>
+          <span class="eyebrow" data-i18n="farm_profile">Farm profile</span>
+          <h2 data-i18n="tell_field">Tell us about your field</h2>
         </div>
         <span class="step">01</span>
       </div>
 
-      <label class="field-label" for="preset">Load sample soil preset</label>
+      <label class="field-label" for="preset" data-i18n="preset">Load sample soil preset</label>
       <select id="preset" class="control">
-        <option value="">Choose a demo soil profile</option>
+        <option value="" data-i18n="preset_choose">Choose a demo soil profile</option>
         <option value="alluvial">Alluvial Loam - West Bengal</option>
         <option value="black">Black Cotton Soil - Maharashtra</option>
         <option value="sandy">Sandy Loam - Punjab</option>
@@ -50,19 +56,19 @@
 
       <div class="nutrient-grid">
         <div class="metric-card">
-          <div class="metric-title"><span>N</span><label for="N">Nitrogen</label></div>
+          <div class="metric-title"><span>N</span><label for="N" data-i18n="nitrogen">Nitrogen</label></div>
           <input id="N" type="number" min="0" max="300" value="90">
           <input id="NRange" type="range" min="0" max="300" value="90">
           <small>kg/ha</small>
         </div>
         <div class="metric-card">
-          <div class="metric-title"><span>P</span><label for="P">Phosphorus</label></div>
+          <div class="metric-title"><span>P</span><label for="P" data-i18n="phosphorus">Phosphorus</label></div>
           <input id="P" type="number" min="0" max="300" value="45">
           <input id="PRange" type="range" min="0" max="300" value="45">
           <small>kg/ha</small>
         </div>
         <div class="metric-card">
-          <div class="metric-title"><span>K</span><label for="K">Potassium</label></div>
+          <div class="metric-title"><span>K</span><label for="K" data-i18n="potassium">Potassium</label></div>
           <input id="K" type="number" min="0" max="300" value="40">
           <input id="KRange" type="range" min="0" max="300" value="40">
           <small>kg/ha</small>
@@ -71,19 +77,19 @@
 
       <div class="two-col">
         <div>
-          <label class="field-label" for="ph">Soil pH</label>
+          <label class="field-label" for="ph" data-i18n="soil_ph">Soil pH</label>
           <input id="ph" class="control" type="number" min="3.5" max="10" step="0.1" value="6.3">
         </div>
         <div>
-          <label class="field-label" for="land">Land area</label>
+          <label class="field-label" for="land" data-i18n="land_area">Land area</label>
           <div class="input-suffix">
             <input id="land" class="control" type="number" min="0.1" max="10000" step="0.1" value="2">
-            <span>acres</span>
+            <span data-i18n="acres">acres</span>
           </div>
         </div>
       </div>
 
-      <label class="field-label" for="region">Region / state</label>
+      <label class="field-label" for="region" data-i18n="region">Region / state</label>
       <select id="region" class="control">
         <option>West Bengal</option>
         <option>Maharashtra</option>
@@ -102,44 +108,44 @@
 
       <div id="weatherSection" class="weather-box">
         <div>
-          <span class="eyebrow">Climate</span>
-          <p id="weatherSource">Enter a district to auto-fill weather</p>
+          <span class="eyebrow" data-i18n="climate">Climate</span>
+          <p id="weatherSource" data-i18n="weather_hint">Enter a district to auto-fill weather</p>
         </div>
         <div class="weather-fields">
-          <label>Temperature <input id="temperature" type="number" step="0.1" value="26"></label>
-          <label>Humidity <input id="humidity" type="number" step="0.1" value="82"></label>
-          <label>Rainfall <input id="rainfall" type="number" step="0.1" value="220"></label>
+          <label><span data-i18n="temperature">Temperature</span> <input id="temperature" type="number" step="0.1" value="26"></label>
+          <label><span data-i18n="humidity">Humidity</span> <input id="humidity" type="number" step="0.1" value="82"></label>
+          <label><span data-i18n="rainfall">Rainfall</span> <input id="rainfall" type="number" step="0.1" value="220"></label>
         </div>
         <div class="location-row">
-          <input id="city" type="text" placeholder="District or city">
-          <button id="weatherBtn" class="secondary-btn" type="button">Auto-Fill Weather</button>
+          <input id="city" type="text" placeholder="District or city" data-i18n-placeholder="city_placeholder">
+          <button id="weatherBtn" class="secondary-btn" type="button" data-i18n="auto_weather">Auto-Fill Weather</button>
         </div>
       </div>
 
       <div id="diseaseSection" class="disease-box">
         <div>
-          <span class="eyebrow">Plant health scan</span>
-          <h3>Detect leaf disease from a photo</h3>
-          <p>Use a clear close-up of one affected leaf in daylight.</p>
+          <span class="eyebrow" data-i18n="plant_health">Plant health scan</span>
+          <h3 data-i18n="disease_title">Detect leaf disease from a photo</h3>
+          <p data-i18n="disease_hint">Use a clear close-up of one affected leaf in daylight.</p>
         </div>
         <label id="uploadZone" class="upload-zone" for="diseasePhoto">
           <input id="diseasePhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           <input id="diseaseCamera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
           <div id="uploadPrompt">
             <span class="upload-icon">📷</span>
-            <strong>Choose a plant photo from your device</strong>
-            <small>JPEG, PNG or WebP · maximum 8 MB</small>
+            <strong data-i18n="upload_text">Choose a plant photo from your device</strong>
+            <small data-i18n="file_types">JPEG, PNG or WebP · maximum 8 MB</small>
           </div>
           <img id="diseasePreview" alt="Selected plant leaf preview" hidden>
         </label>
         <div class="photo-actions">
-          <label class="secondary-btn" for="diseasePhoto">Choose from Device</label>
-          <label class="secondary-btn camera-action" for="diseaseCamera">Take Photo</label>
+          <label class="secondary-btn" for="diseasePhoto" data-i18n="choose_device">Choose from Device</label>
+          <label class="secondary-btn camera-action" for="diseaseCamera" data-i18n="take_photo">Take Photo</label>
         </div>
         <p id="diseaseFileName" class="file-name"></p>
-        <label class="field-label" for="diseaseCrop">Crop (optional)</label>
+        <label class="field-label" for="diseaseCrop" data-i18n="crop_optional">Crop (optional)</label>
         <select id="diseaseCrop" class="control">
-          <option value="">General / unknown</option>
+          <option value="" data-i18n="general_crop">General / unknown</option>
           <option>Rice</option>
           <option>Wheat</option>
           <option>Maize</option>
@@ -156,14 +162,14 @@
           <option>Sugarcane</option>
           <option>Tomato</option>
         </select>
-        <button id="diseaseBtn" class="secondary-btn disease-btn" type="button" disabled>
+        <button id="diseaseBtn" class="secondary-btn disease-btn" type="button" data-i18n="analyze_photo" disabled>
           Analyze Plant Photo
         </button>
         <p id="diseaseError" class="error-message" role="alert"></p>
       </div>
 
       <button id="recommendBtn" class="primary-btn" type="button">
-        <span>Analyze My Farm</span>
+        <span data-i18n="analyze_farm">Analyze My Farm</span>
         <span aria-hidden="true">→</span>
       </button>
       <p id="formError" class="error-message" role="alert"></p>
@@ -172,15 +178,15 @@
     <section class="results-panel">
       <div id="emptyState" class="empty-state glass-panel">
         <div class="leaf-icon">🌱</div>
-        <h2>Your crop recommendation will appear here</h2>
-        <p>Complete your farm profile and let the hybrid AI engine compare agronomy with mandi market viability.</p>
+        <h2 data-i18n="empty_title">Your crop recommendation will appear here</h2>
+        <p data-i18n="empty_text">Complete your farm profile and let the hybrid AI engine compare agronomy with mandi market viability.</p>
       </div>
 
       <div id="results" class="hidden">
         <div id="diseaseResult" class="disease-result glass-panel hidden">
           <div class="disease-result-head">
             <div>
-              <span class="eyebrow">Plant vision analysis</span>
+              <span class="eyebrow" data-i18n="plant_vision">Plant vision analysis</span>
               <h2 id="diseaseDiagnosis">Diagnosis</h2>
               <p id="diseaseStatus"></p>
             </div>
@@ -203,10 +209,10 @@
         <div id="cropResults" class="hidden">
           <div class="results-heading">
             <div>
-              <span class="eyebrow">AI recommendation</span>
-              <h2>Best crop for your farm</h2>
+              <span class="eyebrow" data-i18n="ai_recommendation">AI recommendation</span>
+              <h2 data-i18n="best_farm">Best crop for your farm</h2>
             </div>
-            <button id="downloadBtn" class="secondary-btn" type="button">Download Advisory Report</button>
+            <button id="downloadBtn" class="secondary-btn" type="button" data-i18n="download_report">Download Advisory Report</button>
           </div>
 
           <article id="heroCard" class="hero-card"></article>
@@ -215,8 +221,8 @@
 
           <div class="chart-card glass-panel">
             <div>
-              <span class="eyebrow">Nutrient gap analysis</span>
-              <h3>Current soil vs ideal crop requirement</h3>
+              <span class="eyebrow" data-i18n="nutrient_gap">Nutrient gap analysis</span>
+              <h3 data-i18n="nutrient_title">Current soil vs ideal crop requirement</h3>
             </div>
             <canvas id="nutrientChart" aria-label="NPK comparison chart"></canvas>
           </div>
@@ -229,20 +235,21 @@
 
   <nav class="mobile-nav" aria-label="Mobile dashboard navigation">
     <button type="button" data-target="farmSection" aria-label="Farm details">
-      <span>🏡</span><small>Farm</small>
+      <span>🏡</span><small data-i18n="farm_nav">Farm</small>
     </button>
     <button type="button" data-target="weatherSection" aria-label="Weather details">
-      <span>🌦️</span><small>Weather</small>
+      <span>🌦️</span><small data-i18n="weather_nav">Weather</small>
     </button>
     <button type="button" data-target="diseaseSection" aria-label="Plant photo scan">
-      <span>📷</span><small>Scan</small>
+      <span>📷</span><small data-i18n="scan_nav">Scan</small>
     </button>
     <button id="mobileAnalyze" type="button" class="mobile-analyze" aria-label="Analyze farm">
-      <span>✨</span><small>Analyze</small>
+      <span>✨</span><small data-i18n="analyze_nav">Analyze</small>
     </button>
   </nav>
 
   <script src="./config.js?v=29dae7a"></script>
-  <script src="./app.js?v=mobile"></script>
+  <script src="./translations.js?v=regional"></script>
+  <script src="./app.js?v=regional"></script>
 </body>
 </html>
