@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-crop-advisor-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: CORS_ORIGINS
+        value: https://subhamoysinha41-cyber.github.io
+      - key: OPENWEATHER_API_KEY
+        sync: false

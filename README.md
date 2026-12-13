@@ -17,11 +17,18 @@ smart-crop-advisor/
 │   ├── models/
 │   ├── data/
 │   ├── train.py
+│   ├── Dockerfile
+│   ├── Procfile
+│   ├── runtime.txt
+│   ├── start.sh
+│   ├── .env.example
 │   └── requirements.txt
 ├── frontend/
 │   ├── index.html
 │   ├── app.js
+│   ├── config.js
 │   └── styles.css
+├── render.yaml
 └── README.md
 ```
 
@@ -78,6 +85,30 @@ python -m http.server 5500
 ```
 
 Open `http://127.0.0.1:5500`.
+
+## Mobile use
+
+The dashboard has touch-sized controls, compact NPK cards, a sticky mobile
+header, safe-area support for modern phones, and a fixed bottom "Analyze My
+Farm" action. The plant photo control uses the phone camera when available.
+
+## Render deployment
+
+The repository includes a Render Blueprint (`render.yaml`), Dockerfile,
+Procfile, runtime declaration, start script, and environment template.
+
+1. Push the repository to GitHub.
+2. In Render, choose **Blueprint** and connect this repository.
+3. Render reads `render.yaml`, creates `smart-crop-advisor-api`, installs
+   `backend/requirements.txt`, and starts the FastAPI server.
+4. Set `OPENWEATHER_API_KEY` in the Render dashboard if live weather is needed.
+5. Copy the generated Render URL and update
+   `frontend/config.js` if the service name differs from
+   `smart-crop-advisor-api.onrender.com`.
+6. Commit and push the frontend update so GitHub Pages uses the hosted API.
+
+The Render service exposes `GET /api/health` for health checks and is configured
+to allow the GitHub Pages origin.
 
 ## API examples
 

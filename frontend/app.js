@@ -48,53 +48,55 @@ $("preset").addEventListener("change", (event) => {
     if ($(key)) $(key).value = value;
   });
 
-  function setDiseasePreview(file) {
-    $("diseaseError").textContent = "";
-    const allowed = ["image/jpeg", "image/png", "image/webp"];
-    if (!allowed.includes(file.type)) {
-      $("diseaseError").textContent = "Please select a JPEG, PNG, or WebP image.";
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      $("diseaseError").textContent = "Image exceeds the 8 MB upload limit.";
-      return;
-    }
-
-    selectedDiseaseFile = file;
-    if (diseasePreviewUrl) URL.revokeObjectURL(diseasePreviewUrl);
-    diseasePreviewUrl = URL.createObjectURL(file);
-    $("diseasePreview").src = diseasePreviewUrl;
-    $("diseasePreview").hidden = false;
-    $("uploadPrompt").hidden = true;
-    $("diseaseFileName").textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
-    $("diseaseBtn").disabled = false;
-  }
-
-  $("diseasePhoto").addEventListener("change", (event) => {
-    if (event.target.files[0]) setDiseasePreview(event.target.files[0]);
-  });
-
-  const uploadZone = $("uploadZone");
-  ["dragenter", "dragover"].forEach((eventName) => {
-    uploadZone.addEventListener(eventName, (event) => {
-      event.preventDefault();
-      uploadZone.classList.add("dragging");
-    });
-  });
-  ["dragleave", "drop"].forEach((eventName) => {
-    uploadZone.addEventListener(eventName, (event) => {
-      event.preventDefault();
-      uploadZone.classList.remove("dragging");
-    });
-  });
-  uploadZone.addEventListener("drop", (event) => {
-    event.preventDefault();
-    uploadZone.classList.remove("dragging");
-    if (event.dataTransfer.files[0]) setDiseasePreview(event.dataTransfer.files[0]);
-  });
   ["N", "P", "K"].forEach((field) => {
     $(`${field}Range`).value = preset[field];
   });
+});
+
+function setDiseasePreview(file) {
+  $("diseaseError").textContent = "";
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowed.includes(file.type)) {
+    $("diseaseError").textContent = "Please select a JPEG, PNG, or WebP image.";
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    $("diseaseError").textContent = "Image exceeds the 8 MB upload limit.";
+    return;
+  }
+
+  selectedDiseaseFile = file;
+  if (diseasePreviewUrl) URL.revokeObjectURL(diseasePreviewUrl);
+  diseasePreviewUrl = URL.createObjectURL(file);
+  $("diseasePreview").src = diseasePreviewUrl;
+  $("diseasePreview").hidden = false;
+  $("uploadPrompt").hidden = true;
+  $("diseaseFileName").textContent =
+    `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+  $("diseaseBtn").disabled = false;
+}
+
+$("diseasePhoto").addEventListener("change", (event) => {
+  if (event.target.files[0]) setDiseasePreview(event.target.files[0]);
+});
+
+const uploadZone = $("uploadZone");
+["dragenter", "dragover"].forEach((eventName) => {
+  uploadZone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    uploadZone.classList.add("dragging");
+  });
+});
+["dragleave", "drop"].forEach((eventName) => {
+  uploadZone.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    uploadZone.classList.remove("dragging");
+  });
+});
+uploadZone.addEventListener("drop", (event) => {
+  event.preventDefault();
+  uploadZone.classList.remove("dragging");
+  if (event.dataTransfer.files[0]) setDiseasePreview(event.dataTransfer.files[0]);
 });
 
 $("weatherBtn").addEventListener("click", async () => {
