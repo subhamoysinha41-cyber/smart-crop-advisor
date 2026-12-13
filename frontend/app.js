@@ -53,6 +53,17 @@ $("preset").addEventListener("change", (event) => {
   });
 });
 
+document.querySelectorAll(".mobile-nav [data-target]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = $(button.dataset.target);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+$("mobileAnalyze").addEventListener("click", () => {
+  $("recommendBtn").click();
+});
+
 function setDiseasePreview(file) {
   $("diseaseError").textContent = "";
   const allowed = ["image/jpeg", "image/png", "image/webp"];

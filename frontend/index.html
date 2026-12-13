@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=mobile">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -31,7 +31,7 @@
   </header>
 
   <main class="dashboard">
-    <section class="input-panel glass-panel">
+    <section id="farmSection" class="input-panel glass-panel">
       <div class="section-heading">
         <div>
           <span class="eyebrow">Farm profile</span>
@@ -100,7 +100,7 @@
         <option>Kerala</option>
       </select>
 
-      <div class="weather-box">
+      <div id="weatherSection" class="weather-box">
         <div>
           <span class="eyebrow">Climate</span>
           <p id="weatherSource">Enter a district to auto-fill weather</p>
@@ -116,7 +116,7 @@
         </div>
       </div>
 
-      <div class="disease-box">
+      <div id="diseaseSection" class="disease-box">
         <div>
           <span class="eyebrow">Plant health scan</span>
           <h3>Detect leaf disease from a photo</h3>
@@ -222,7 +222,22 @@
     </section>
   </main>
 
+  <nav class="mobile-nav" aria-label="Mobile dashboard navigation">
+    <button type="button" data-target="farmSection" aria-label="Farm details">
+      <span>🏡</span><small>Farm</small>
+    </button>
+    <button type="button" data-target="weatherSection" aria-label="Weather details">
+      <span>🌦️</span><small>Weather</small>
+    </button>
+    <button type="button" data-target="diseaseSection" aria-label="Plant photo scan">
+      <span>📷</span><small>Scan</small>
+    </button>
+    <button id="mobileAnalyze" type="button" class="mobile-analyze" aria-label="Analyze farm">
+      <span>✨</span><small>Analyze</small>
+    </button>
+  </nav>
+
   <script src="./config.js?v=29dae7a"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=mobile"></script>
 </body>
 </html>

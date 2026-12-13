@@ -21,7 +21,10 @@ body {
     var(--cream);
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
+  overscroll-behavior-y: none;
 }
+
+.mobile-nav { display: none; }
 
 .ambient {
   position: fixed;
@@ -315,7 +318,13 @@ body {
   .empty-state { min-height: 420px; }
 }
 @media (max-width: 560px) {
-  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+  button, input, select, label[for] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  #farmSection, #weatherSection, #diseaseSection {
+    scroll-margin-top: 84px;
+  }
   .topbar, .dashboard { padding-left: 14px; padding-right: 14px; }
   .topbar {
     position: sticky;
@@ -361,21 +370,52 @@ body {
   .disease-result { padding: 20px; border-radius: 22px; }
   .disease-result-head { align-items: center; }
   .disease-result-head h2 { font-size: 24px; }
-  .primary-btn {
-    position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    width: auto;
-    z-index: 30;
-    min-height: 56px;
-    margin: 0;
-    border-radius: 16px;
-    box-shadow: 0 16px 34px rgba(25,88,63,.34);
-  }
+  #recommendBtn { display: none; }
   .secondary-btn, .disease-btn { min-height: 48px; }
   .upload-zone { min-height: 138px; }
   .empty-state { min-height: 420px; padding: 28px 20px; }
+
+  .mobile-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 7px;
+    border: 1px solid rgba(25,88,63,.14);
+    border-radius: 22px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 18px 44px rgba(25,88,63,.22);
+    backdrop-filter: blur(18px);
+  }
+  .mobile-nav button {
+    min-height: 58px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+  }
+  .mobile-nav button:active { background: #e5f0dc; }
+  .mobile-nav span, .mobile-nav small { display: block; }
+  .mobile-nav span { font-size: 19px; line-height: 1.1; }
+  .mobile-nav small { margin-top: 4px; font-size: 10px; font-weight: 700; }
+  .mobile-nav .mobile-analyze {
+    background: var(--green-dark);
+    color: white;
+  }
+  .mobile-nav .mobile-analyze:active { background: #0f4631; }
+
+  .hero-metric { display: flex; align-items: center; justify-content: space-between; }
+  .hero-metric small { margin: 0; }
+  .hero-metric strong { font-size: 16px; }
+  .alternative-card .row { font-size: 12px; }
+  .chart-card, .advice-card { padding: 18px; }
+  .chart-card canvas { min-height: 230px; }
+  .disease-layout li { font-size: 13px; }
 }
 
 @media (max-width: 390px) {
