@@ -103,8 +103,8 @@ Procfile, runtime declaration, start script, and environment template.
    `backend/requirements.txt`, and starts the FastAPI server.
 4. Set `OPENWEATHER_API_KEY` in the Render dashboard if live weather is needed.
 5. Copy the generated Render URL and update
-   `frontend/config.js` if the service name differs from
-   `smart-crop-advisor-api.onrender.com`.
+   `frontend/config.js` if the service name differs from the live URL,
+   `https://smart-crop-advisor-api-dtcp.onrender.com`.
 6. Commit and push the frontend update so GitHub Pages uses the hosted API.
 
 The Render service exposes `GET /api/health` for health checks and is configured

@@ -9,5 +9,6 @@ if (
 ) {
   window.SMART_CROP_API_BASE = "http://127.0.0.1:8000";
 } else {
-  window.SMART_CROP_API_BASE = "https://smart-crop-advisor-api.onrender.com";
+  window.SMART_CROP_API_BASE =
+    "https://smart-crop-advisor-api-dtcp.onrender.com";
 }
